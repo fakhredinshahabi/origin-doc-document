@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "api": "json-server --watch db.json --port 3000--delay 800"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
@@ -17,6 +18,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "gsap": "^3.15.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

@@ -1,12 +1,6 @@
 {
   "documents": [
     {
-      "id": "1",
-      "title": "مقدمه‌ای بر Angular",
-      "text": "آشنایی با فریم‌ورک Angular و معماری آن.",
-      "category": "technical"
-    },
-    {
       "id": "2",
       "title": "آموزش TypeScript",
       "text": "مفاهیم پایه TypeScript شامل Interface و Type.",
