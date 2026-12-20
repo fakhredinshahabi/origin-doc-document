@@ -1,0 +1,17 @@
+<form #formAdd=ngForm   (ngSubmit)="addDoc()">
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" [(ngModel)]="title"   required placeholder=" title..">
+
+  <label for="text">Text</label>
+  <input type="text" id="text" [(ngModel)]="text"  required  name="text" placeholder="text..">
+
+  <label for="category">Category</label>
+  <select  [(ngModel)]="category"   required  id="category" name="category">
+    <option value="educational" >educational</option>
+    <option value="technical">technical</option>
+    <option value="business">business</option>
+    <option value="personal">personal</option>
+  </select>
+
+  <input type="submit" value="Submit" [disabled]="formAdd.invalid" [class]="formAdd.invalid ?'invalid':''">
+</form>

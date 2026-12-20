@@ -1,0 +1,10 @@
+@for (doc of documentsList() ; track doc.id) {
+<p>
+  <a [routerLink]="['/documents_list',doc.id]" >{{doc.title}}</a>
+  {{doc.category}}
+  <button (click)="removeDoc(doc.id)">remove</button>
+</p>
+
+} @empty {
+  <span>empty list!!!!</span>
+}

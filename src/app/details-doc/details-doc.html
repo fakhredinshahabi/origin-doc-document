@@ -1,0 +1,7 @@
+@if (doc(); as d) {
+  <h2>{{ d.title }}</h2>
+  <p>{{ d.text }}</p>
+} @else {
+  <p>در حال بارگذاری…</p>
+}
+<a routerLink="/documents_list">بازگشت به لیست</a>
