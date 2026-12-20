@@ -1,0 +1,610 @@
+{
+  "documents": [
+    {
+      "id": "1",
+      "title": "مقدمه‌ای بر Angular",
+      "text": "آشنایی با فریم‌ورک Angular و معماری آن.",
+      "category": "technical"
+    },
+    {
+      "id": "2",
+      "title": "آموزش TypeScript",
+      "text": "مفاهیم پایه TypeScript شامل Interface و Type.",
+      "category": "educational"
+    },
+    {
+      "id": "3",
+      "title": "مدیریت پروژه",
+      "text": "اصول برنامه‌ریزی و مدیریت پروژه‌های نرم‌افزاری.",
+      "category": "business"
+    },
+    {
+      "id": "4",
+      "title": "برنامه هفتگی",
+      "text": "برنامه‌ریزی فعالیت‌های شخصی برای هفته آینده.",
+      "category": "personal"
+    },
+    {
+      "id": "5",
+      "title": "آشنایی با JavaScript",
+      "text": "مفاهیم متغیرها، توابع و ساختارهای کنترلی.",
+      "category": "educational"
+    },
+    {
+      "id": "6",
+      "title": "Angular Signals",
+      "text": "بررسی سیستم واکنش‌گرایی Signals در Angular.",
+      "category": "technical"
+    },
+    {
+      "id": "7",
+      "title": "گزارش فروش ماهانه",
+      "text": "تحلیل میزان فروش و درآمد مجموعه در ماه گذشته.",
+      "category": "business"
+    },
+    {
+      "id": "8",
+      "title": "یادداشت روزانه",
+      "text": "ثبت اتفاقات و فعالیت‌های مهم روزانه.",
+      "category": "personal"
+    },
+    {
+      "id": "9",
+      "title": "آموزش RxJS",
+      "text": "آشنایی با Observable و اپراتورهای RxJS.",
+      "category": "educational"
+    },
+    {
+      "id": "10",
+      "title": "طراحی API",
+      "text": "اصول طراحی REST API و مدیریت درخواست‌های HTTP.",
+      "category": "technical"
+    },
+    {
+      "id": "11",
+      "title": "برنامه‌ریزی مالی",
+      "text": "بررسی هزینه‌ها و درآمدهای ماهانه.",
+      "category": "personal"
+    },
+    {
+      "id": "12",
+      "title": "امنیت نرم‌افزار",
+      "text": "روش‌های افزایش امنیت برنامه‌های تحت وب.",
+      "category": "technical"
+    },
+    {
+      "id": "13",
+      "title": "قرارداد همکاری",
+      "text": "شرایط و تعهدات طرفین در قرارداد همکاری.",
+      "category": "business"
+    },
+    {
+      "id": "14",
+      "title": "آموزش HTML",
+      "text": "آشنایی با ساختار صفحات وب و تگ‌های HTML.",
+      "category": "educational"
+    },
+    {
+      "id": "15",
+      "title": "آموزش CSS",
+      "text": "بررسی استایل‌دهی صفحات وب با CSS.",
+      "category": "educational"
+    },
+    {
+      "id": "16",
+      "title": "معماری نرم‌افزار",
+      "text": "بررسی الگوهای معماری در توسعه نرم‌افزار.",
+      "category": "technical"
+    },
+    {
+      "id": "17",
+      "title": "گزارش جلسات",
+      "text": "خلاصه تصمیمات و موضوعات مطرح‌شده در جلسات.",
+      "category": "business"
+    },
+    {
+      "id": "18",
+      "title": "اهداف سالانه",
+      "text": "فهرست اهداف و برنامه‌های شخصی برای سال جاری.",
+      "category": "personal"
+    },
+    {
+      "id": "19",
+      "title": "آموزش Git",
+      "text": "مدیریت نسخه کد با استفاده از Git.",
+      "category": "educational"
+    },
+    {
+      "id": "20",
+      "title": "بهینه‌سازی عملکرد",
+      "text": "روش‌های بهبود سرعت برنامه‌های وب.",
+      "category": "technical"
+    },
+    {
+      "id": "21",
+      "title": "تحلیل بازار",
+      "text": "بررسی رقبا و فرصت‌های موجود در بازار.",
+      "category": "business"
+    },
+    {
+      "id": "22",
+      "title": "آموزش Python",
+      "text": "آشنایی با زبان برنامه‌نویسی Python.",
+      "category": "educational"
+    },
+    {
+      "id": "23",
+      "title": "مدیریت کاربران",
+      "text": "طراحی سیستم ثبت‌نام و ورود کاربران.",
+      "category": "technical"
+    },
+    {
+      "id": "24",
+      "title": "فهرست کتاب‌ها",
+      "text": "لیست کتاب‌های مورد علاقه برای مطالعه.",
+      "category": "personal"
+    },
+    {
+      "id": "25",
+      "title": "آموزش SQL",
+      "text": "آشنایی با دستورات اصلی SQL و مدیریت داده‌ها.",
+      "category": "educational"
+    },
+    {
+      "id": "26",
+      "title": "پایگاه داده",
+      "text": "بررسی مفاهیم طراحی و نرمال‌سازی دیتابیس.",
+      "category": "technical"
+    },
+    {
+      "id": "27",
+      "title": "گزارش عملکرد تیم",
+      "text": "ارزیابی عملکرد اعضای تیم در پروژه.",
+      "category": "business"
+    },
+    {
+      "id": "28",
+      "title": "برنامه سفر",
+      "text": "برنامه‌ریزی مسیر و هزینه‌های سفر.",
+      "category": "personal"
+    },
+    {
+      "id": "29",
+      "title": "آموزش REST API",
+      "text": "اصول ارتباط کلاینت و سرور از طریق HTTP.",
+      "category": "educational"
+    },
+    {
+      "id": "30",
+      "title": "مدیریت خطا",
+      "text": "روش‌های مدیریت خطا در برنامه‌های Angular.",
+      "category": "technical"
+    },
+    {
+      "id": "31",
+      "title": "پروپوزال پروژه",
+      "text": "شرح اهداف، محدوده و زمان‌بندی اجرای پروژه.",
+      "category": "business"
+    },
+    {
+      "id": "32",
+      "title": "آموزش Flexbox",
+      "text": "چیدمان عناصر صفحه با استفاده از CSS Flexbox.",
+      "category": "educational"
+    },
+    {
+      "id": "33",
+      "title": "آموزش CSS Grid",
+      "text": "طراحی ساختارهای چندستونه با CSS Grid.",
+      "category": "educational"
+    },
+    {
+      "id": "34",
+      "title": "سیستم احراز هویت",
+      "text": "پیاده‌سازی Authentication و Authorization.",
+      "category": "technical"
+    },
+    {
+      "id": "35",
+      "title": "یادداشت خرید",
+      "text": "فهرست اقلام مورد نیاز برای خرید هفتگی.",
+      "category": "personal"
+    },
+    {
+      "id": "36",
+      "title": "گزارش مالی",
+      "text": "بررسی وضعیت مالی و هزینه‌های عملیاتی.",
+      "category": "business"
+    },
+    {
+      "id": "37",
+      "title": "آموزش Docker",
+      "text": "مفاهیم کانتینرسازی و اجرای برنامه‌ها با Docker.",
+      "category": "educational"
+    },
+    {
+      "id": "38",
+      "title": "معماری Microservices",
+      "text": "بررسی معماری میکروسرویس و ارتباط سرویس‌ها.",
+      "category": "technical"
+    },
+    {
+      "id": "39",
+      "title": "برنامه مطالعه",
+      "text": "تقسیم‌بندی زمان مطالعه موضوعات مختلف.",
+      "category": "personal"
+    },
+    {
+      "id": "40",
+      "title": "مستندات پروژه",
+      "text": "شرح ساختار و نحوه استفاده از امکانات پروژه.",
+      "category": "technical"
+    },
+    {
+      "id": "41",
+      "title": "آموزش Node.js",
+      "text": "آشنایی با توسعه سمت سرور با Node.js.",
+      "category": "educational"
+    },
+    {
+      "id": "42",
+      "title": "گزارش بازاریابی",
+      "text": "تحلیل نتایج کمپین‌های بازاریابی.",
+      "category": "business"
+    },
+    {
+      "id": "43",
+      "title": "آموزش Dependency Injection",
+      "text": "بررسی مفهوم تزریق وابستگی در برنامه‌نویسی.",
+      "category": "educational"
+    },
+    {
+      "id": "44",
+      "title": "مدیریت State",
+      "text": "روش‌های مدیریت وضعیت در برنامه‌های فرانت‌اند.",
+      "category": "technical"
+    },
+    {
+      "id": "45",
+      "title": "فهرست وظایف",
+      "text": "ثبت و اولویت‌بندی کارهای روزانه.",
+      "category": "personal"
+    },
+    {
+      "id": "46",
+      "title": "بررسی رقبا",
+      "text": "تحلیل محصولات و خدمات شرکت‌های رقیب.",
+      "category": "business"
+    },
+    {
+      "id": "47",
+      "title": "آموزش HTTP",
+      "text": "بررسی متدها، هدرها و کدهای وضعیت HTTP.",
+      "category": "educational"
+    },
+    {
+      "id": "48",
+      "title": "طراحی رابط کاربری",
+      "text": "اصول طراحی رابط کاربری و تجربه کاربری.",
+      "category": "technical"
+    },
+    {
+      "id": "49",
+      "title": "آموزش Responsive Design",
+      "text": "طراحی صفحات سازگار با اندازه‌های مختلف نمایشگر.",
+      "category": "educational"
+    },
+    {
+      "id": "50",
+      "title": "گزارش پیشرفت پروژه",
+      "text": "بررسی میزان پیشرفت فعالیت‌های پروژه.",
+      "category": "business"
+    },
+    {
+      "id": "51",
+      "title": "مدیریت حافظه",
+      "text": "بررسی نحوه مدیریت حافظه در JavaScript.",
+      "category": "technical"
+    },
+    {
+      "id": "52",
+      "title": "برنامه ورزشی",
+      "text": "زمان‌بندی فعالیت‌های ورزشی هفتگی.",
+      "category": "personal"
+    },
+    {
+      "id": "53",
+      "title": "آموزش Promise",
+      "text": "مدیریت عملیات غیرهمزمان با Promise.",
+      "category": "educational"
+    },
+    {
+      "id": "54",
+      "title": "آموزش Async Await",
+      "text": "استفاده از async و await در JavaScript.",
+      "category": "educational"
+    },
+    {
+      "id": "55",
+      "title": "ساختار پروژه Angular",
+      "text": "بررسی ساختار پوشه‌ها و کامپوننت‌های Angular.",
+      "category": "technical"
+    },
+    {
+      "id": "56",
+      "title": "گزارش استخدام",
+      "text": "بررسی وضعیت جذب و استخدام نیروی انسانی.",
+      "category": "business"
+    },
+    {
+      "id": "57",
+      "title": "آموزش Unit Testing",
+      "text": "آشنایی با تست واحد در توسعه نرم‌افزار.",
+      "category": "educational"
+    },
+    {
+      "id": "58",
+      "title": "بررسی امنیت JWT",
+      "text": "روش‌های مدیریت و اعتبارسنجی توکن JWT.",
+      "category": "technical"
+    },
+    {
+      "id": "59",
+      "title": "یادداشت ایده‌ها",
+      "text": "ثبت ایده‌های جدید برای پروژه‌های آینده.",
+      "category": "personal"
+    },
+    {
+      "id": "60",
+      "title": "مستندات Backend",
+      "text": "شرح APIها و سرویس‌های سمت سرور.",
+      "category": "technical"
+    },
+    {
+      "id": "61",
+      "title": "آموزش FastAPI",
+      "text": "توسعه API با فریم‌ورک FastAPI در Python.",
+      "category": "educational"
+    },
+    {
+      "id": "62",
+      "title": "قرارداد مشتری",
+      "text": "شرح شرایط ارائه خدمات به مشتری.",
+      "category": "business"
+    },
+    {
+      "id": "63",
+      "title": "آموزش GitHub",
+      "text": "مدیریت مخازن کد و همکاری تیمی با GitHub.",
+      "category": "educational"
+    },
+    {
+      "id": "64",
+      "title": "مدیریت Cache",
+      "text": "استفاده از کش برای بهبود عملکرد برنامه.",
+      "category": "technical"
+    },
+    {
+      "id": "65",
+      "title": "فهرست فیلم‌ها",
+      "text": "ثبت فیلم‌های پیشنهادی برای تماشا.",
+      "category": "personal"
+    },
+    {
+      "id": "66",
+      "title": "آموزش WebSocket",
+      "text": "ایجاد ارتباط دوطرفه بین کلاینت و سرور.",
+      "category": "educational"
+    },
+    {
+      "id": "67",
+      "title": "تحلیل نیازمندی‌ها",
+      "text": "جمع‌آوری و مستندسازی نیازهای کاربران.",
+      "category": "business"
+    },
+    {
+      "id": "68",
+      "title": "آموزش Interceptors",
+      "text": "مدیریت درخواست‌ها و پاسخ‌های HTTP در Angular.",
+      "category": "educational"
+    },
+    {
+      "id": "69",
+      "title": "سیستم لاگ‌گیری",
+      "text": "ثبت و مدیریت رویدادهای سیستم.",
+      "category": "technical"
+    },
+    {
+      "id": "70",
+      "title": "برنامه‌ریزی تعطیلات",
+      "text": "تنظیم برنامه فعالیت‌ها در روزهای تعطیل.",
+      "category": "personal"
+    },
+    {
+      "id": "71",
+      "title": "آموزش Angular Router",
+      "text": "مدیریت مسیرها و Navigation در Angular.",
+      "category": "educational"
+    },
+    {
+      "id": "72",
+      "title": "گزارش مشتریان",
+      "text": "بررسی اطلاعات و وضعیت مشتریان مجموعه.",
+      "category": "business"
+    },
+    {
+      "id": "73",
+      "title": "طراحی فرم‌ها",
+      "text": "پیاده‌سازی فرم‌های واکنش‌گرا و اعتبارسنجی داده‌ها.",
+      "category": "technical"
+    },
+    {
+      "id": "74",
+      "title": "آموزش Angular Forms",
+      "text": "بررسی Template-driven و Reactive Forms.",
+      "category": "educational"
+    },
+    {
+      "id": "75",
+      "title": "یادداشت جلسات شخصی",
+      "text": "ثبت نکات و تصمیمات مهم جلسات.",
+      "category": "personal"
+    },
+    {
+      "id": "76",
+      "title": "آموزش Clean Code",
+      "text": "اصول نوشتن کد خوانا و قابل نگهداری.",
+      "category": "educational"
+    },
+    {
+      "id": "77",
+      "title": "مدیریت دسترسی‌ها",
+      "text": "تعریف نقش‌ها و سطوح دسترسی کاربران.",
+      "category": "technical"
+    },
+    {
+      "id": "78",
+      "title": "برنامه توسعه محصول",
+      "text": "تعیین قابلیت‌های جدید و مراحل توسعه محصول.",
+      "category": "business"
+    },
+    {
+      "id": "79",
+      "title": "آموزش Design Patterns",
+      "text": "بررسی الگوهای طراحی رایج در برنامه‌نویسی.",
+      "category": "educational"
+    },
+    {
+      "id": "80",
+      "title": "مستندات Deployment",
+      "text": "شرح مراحل استقرار برنامه روی سرور.",
+      "category": "technical"
+    },
+    {
+      "id": "81",
+      "title": "گزارش هزینه‌ها",
+      "text": "ثبت و دسته‌بندی هزینه‌های انجام‌شده.",
+      "category": "business"
+    },
+    {
+      "id": "82",
+      "title": "آموزش PWA",
+      "text": "تبدیل برنامه‌های وب به اپلیکیشن‌های پیش‌رونده.",
+      "category": "educational"
+    },
+    {
+      "id": "83",
+      "title": "سیستم اعلان‌ها",
+      "text": "طراحی و پیاده‌سازی سیستم Notification.",
+      "category": "technical"
+    },
+    {
+      "id": "84",
+      "title": "برنامه یادگیری",
+      "text": "تعیین مسیر یادگیری مهارت‌های جدید.",
+      "category": "personal"
+    },
+    {
+      "id": "85",
+      "title": "آموزش Lazy Loading",
+      "text": "بارگذاری تنبل بخش‌های مختلف برنامه Angular.",
+      "category": "educational"
+    },
+    {
+      "id": "86",
+      "title": "مستندات Database",
+      "text": "شرح جداول و روابط موجود در پایگاه داده.",
+      "category": "technical"
+    },
+    {
+      "id": "87",
+      "title": "گزارش پشتیبانی",
+      "text": "بررسی درخواست‌ها و مشکلات کاربران.",
+      "category": "business"
+    },
+    {
+      "id": "88",
+      "title": "آموزش CORS",
+      "text": "بررسی سیاست‌های Cross-Origin در مرورگر.",
+      "category": "educational"
+    },
+    {
+      "id": "89",
+      "title": "مدیریت فایل‌ها",
+      "text": "پیاده‌سازی قابلیت آپلود و دانلود فایل.",
+      "category": "technical"
+    },
+    {
+      "id": "90",
+      "title": "فهرست اهداف ماهانه",
+      "text": "ثبت اهداف و اولویت‌های ماه آینده.",
+      "category": "personal"
+    },
+    {
+      "id": "91",
+      "title": "آموزش SSR",
+      "text": "رندر سمت سرور در برنامه‌های Angular.",
+      "category": "educational"
+    },
+    {
+      "id": "92",
+      "title": "گزارش کیفیت محصول",
+      "text": "بررسی کیفیت و مشکلات شناسایی‌شده در محصول.",
+      "category": "business"
+    },
+    {
+      "id": "93",
+      "title": "آموزش Signals API",
+      "text": "استفاده از computed و effect و signal در Angular.",
+      "category": "educational"
+    },
+    {
+      "id": "94",
+      "title": "سیستم جستجو",
+      "text": "طراحی قابلیت جستجو و فیلتر اطلاعات.",
+      "category": "technical"
+    },
+    {
+      "id": "95",
+      "title": "مستندات معماری Frontend",
+      "text": "شرح ساختار لایه‌ها و ارتباط کامپوننت‌ها.",
+      "category": "technical"
+    },
+    {
+      "id": "96",
+      "title": "گزارش وضعیت سرور",
+      "text": "بررسی منابع مصرفی و وضعیت سرویس‌های سرور.",
+      "category": "business"
+    },
+    {
+      "id": "97",
+      "title": "آموزش Error Handling",
+      "text": "مدیریت خطاهای همزمان و غیرهمزمان در برنامه.",
+      "category": "educational"
+    },
+    {
+      "id": "98",
+      "title": "سیستم مدیریت اسناد",
+      "text": "طراحی سیستم ثبت، ویرایش و حذف اسناد.",
+      "category": "technical"
+    },
+    {
+      "id": "99",
+      "title": "برنامه‌ریزی پروژه آینده",
+      "text": "تعیین اهداف و زمان‌بندی پروژه بعدی.",
+      "category": "personal"
+    },
+    {
+      "id": "100",
+      "title": "گزارش نهایی پروژه",
+      "text": "جمع‌بندی فعالیت‌ها، نتایج و دستاوردهای پروژه.",
+      "category": "business"
+    },
+    {
+      "id": "1c68",
+      "title": "مقدمه‌ای بر Angular",
+      "text": "آشنایی با فریم‌ورک Angular و معماری آن.",
+      "category": "technical"
+    }
+  ]
+}
