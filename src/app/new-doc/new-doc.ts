@@ -1,9 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { Category, CratedDocumentModel } from '../document.model';
 import { Router } from '@angular/router';
-import { form } from '@angular/forms/signals';
+import { DocumentApi } from '../documents/document-api';
 
 @Component({
   imports: [FormsModule],
@@ -12,7 +11,7 @@ import { form } from '@angular/forms/signals';
   templateUrl: './new-doc.html',
 })
 export class NewDoc {
-  private http=inject(HttpClient)
+  private documentService=inject(DocumentApi)
   private router=inject(Router)
 
   text:string=''
@@ -26,8 +25,9 @@ export class NewDoc {
       category:this.category,
 
     }
-    this.http.post("http://localhost:3000/documents",body).subscribe((doc)=>{ this.router.navigateByUrl('documents_list')}
+   this.documentService.add(body).subscribe(()=>{
+     this.router.navigateByUrl('documents_list')
+   })
 
-    )
   }
 }

@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DocumentModel } from '../document.model';
+import { DocumentApi } from '../documents/document-api';
 
 @Component({
   imports: [RouterLink],
@@ -10,7 +11,7 @@ import { DocumentModel } from '../document.model';
   templateUrl: './details-doc.html',
 })
 export class DetailsDoc {
-  private http = inject(HttpClient);
+  private documentService=inject(DocumentApi)
   private activeRout = inject(ActivatedRoute);
   doc = signal<DocumentModel>({
     id: 0,
@@ -19,9 +20,9 @@ export class DetailsDoc {
     category: 'educational',
   });
   ngOnInit() {
-    const id = this.activeRout.snapshot.paramMap.get('id');
-    this.http.get<DocumentModel>('http://localhost:3000/documents/' + id).subscribe((doc) => {
-      this.doc.set(doc);
-    });
+    // const id=this.activeRout.paramMap.subscribe((params)=> params.get('id'))
+    const idStr= this.activeRout.snapshot.paramMap.get('id');
+    const id= idStr ? +idStr :0;
+    this.documentService.getById(id).subscribe((doc)=>this.doc.set(doc))
   }
 }

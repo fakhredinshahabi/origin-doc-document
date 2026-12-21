@@ -5,6 +5,7 @@ export interface DocumentModel{
   text:string,
   category:Category
 }
+
 export interface CratedDocumentModel{
   title:string,
   text:string,
