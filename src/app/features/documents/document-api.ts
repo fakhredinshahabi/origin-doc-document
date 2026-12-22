@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BASE_API_URL } from '../tokens';
+import { BASE_API_URL } from '../../core/tokens';
 import { Observable, Subscription } from 'rxjs';
-import { CratedDocumentModel, DocumentModel } from '../document.model';
+import { CratedDocumentModel, DocumentModel } from './document.model';
 
 @Injectable({ providedIn: 'root' })
 export class DocumentApi {

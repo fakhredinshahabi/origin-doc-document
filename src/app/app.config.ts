@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideHttpClient } from '@angular/common/http';
-import { BASE_API_URL } from './tokens';
+import { BASE_API_URL } from './core/tokens';
 
 export const appConfig: ApplicationConfig = {
   providers: [

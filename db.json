@@ -1,28 +1,10 @@
 {
   "documents": [
     {
-      "id": "3",
-      "title": "مدیریت پروژه",
-      "text": "اصول برنامه‌ریزی و مدیریت پروژه‌های نرم‌افزاری.",
-      "category": "business"
-    },
-    {
-      "id": "4",
-      "title": "برنامه هفتگی",
-      "text": "برنامه‌ریزی فعالیت‌های شخصی برای هفته آینده.",
-      "category": "personal"
-    },
-    {
       "id": "5",
       "title": "آشنایی با JavaScript",
       "text": "مفاهیم متغیرها، توابع و ساختارهای کنترلی.",
       "category": "educational"
-    },
-    {
-      "id": "6",
-      "title": "Angular Signals",
-      "text": "بررسی سیستم واکنش‌گرایی Signals در Angular.",
-      "category": "technical"
     },
     {
       "id": "7",
@@ -41,12 +23,6 @@
       "title": "آموزش RxJS",
       "text": "آشنایی با Observable و اپراتورهای RxJS.",
       "category": "educational"
-    },
-    {
-      "id": "10",
-      "title": "طراحی API",
-      "text": "اصول طراحی REST API و مدیریت درخواست‌های HTTP.",
-      "category": "technical"
     },
     {
       "id": "11",

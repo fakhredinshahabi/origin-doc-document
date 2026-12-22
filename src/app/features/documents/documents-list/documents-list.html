@@ -1,0 +1,15 @@
+<!-- [تغییر] router-outlet حذف شد چون لیست دیگر والدِ مسیرها نیست -->
+
+@for (doc of documentsList() ; track doc.id) {
+<p>
+  <!-- [تغییر] لینک مطلق شد تا به آدرس فعلی وصله نشود (قبلاً آدرس دوبار تکرار می‌شد) -->
+  <a [routerLink]="['/documents_list', doc.id]" >{{doc.title}}</a>
+  {{doc.category}}
+  <button (click)="removeDoc(doc.id)">remove</button>
+</p>
+
+} @empty {
+  <span>empty list!!!!</span>
+}
+
+

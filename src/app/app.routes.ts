@@ -1,14 +1,11 @@
 import { Routes } from '@angular/router';
-import { DocumentsList } from './documents-list/documents-list';
-import { DetailsDoc } from './details-doc/details-doc';
-import { NewDoc } from './new-doc/new-doc';
+import { DOCUMENT_ROUTES } from './features/documents/documents.routes';
 import { Notfound } from './notfound/notfound';
 
+// [تغییر] مسیرهای feature بدون children و هم‌سطح ثبت می‌شوند.
+// مسیر ** باید آخرین مورد باشد تا هر آدرس نامعتبر به صفحه‌ی 404 برود.
 export const routes: Routes = [
-  {path:'',redirectTo:'documents_list',pathMatch:'full'},
-  {path:'documents_list',component:DocumentsList},
-  {path:'new_doc',component:NewDoc},
-  {path:'documents_list/:id',component:DetailsDoc},
-  {path:"**",component:Notfound}
-
+  { path: '', redirectTo: 'documents_list', pathMatch: 'full' },
+  ...DOCUMENT_ROUTES,
+  { path: '**', component: Notfound },
 ];

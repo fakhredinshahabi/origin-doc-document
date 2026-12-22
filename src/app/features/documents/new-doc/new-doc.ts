@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Category, CratedDocumentModel } from '../document.model';
 import { Router } from '@angular/router';
-import { DocumentApi } from '../documents/document-api';
+import { DocumentApi } from '../document-api';
 
 @Component({
   imports: [FormsModule],
@@ -26,7 +26,7 @@ export class NewDoc {
 
     }
    this.documentService.add(body).subscribe(()=>{
-     this.router.navigateByUrl('documents_list')
+     this.router.navigateByUrl('')
    })
 
   }

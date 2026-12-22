@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DocumentModel } from '../document.model';
-import { DocumentApi } from '../documents/document-api';
+import { DocumentApi } from '../document-api';
 
 @Component({
   imports: [RouterLink],
