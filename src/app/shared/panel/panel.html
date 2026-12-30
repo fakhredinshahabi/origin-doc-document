@@ -1,0 +1,9 @@
+<!-- [توضیح ch5] ng-content = «جای خالی» برای محتوایی که والد بین <app-panel>...</app-panel> می‌گذارد.
+     ۱) <ng-content select="[panel-title]" /> فقط عنصری را برمی‌دارد که attribute «panel-title» دارد
+        و آن را داخل <header> می‌گذارد (مثلاً <h2 panel-title>لیست اسناد</h2>).
+     ۲) <ng-content /> بدون select، بقیه‌ی محتوای داخل تگ (فرم، لیست، پیام‌ها...) را داخل <div> می‌ریزد.
+     اگر والد هیچ محتوایی با panel-title ندهد، هدر خالی می‌ماند. -->
+<section class="panel">
+  <header><ng-content select="[panel-title]" /></header>
+  <div><ng-content /></div>
+</section>

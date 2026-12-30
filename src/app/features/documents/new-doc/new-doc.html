@@ -1,12 +1,38 @@
-<!-- [توضیح تغییرات نسبت به نسخه‌ی قبل]
-     ۱) loading دیگر با فرم «هم‌زمان» نشان داده نمی‌شود؛ فقط یک پیام کوتاه بالای فرم می‌آید.
-     ۲) خطا با @if جدا نمایش داده می‌شود و فرم همیشه دیده می‌شود
-        (قبلاً در حالت خطا، کل فرم پنهان می‌شد و کاربر نمی‌توانست دوباره تلاش کند).
-     ۳) دکمه‌ی Submit علاوه بر invalid بودن فرم، وقتی loading است هم غیرفعال می‌شود
-        تا ثبت دوباره ممکن نباشد.
-     ۴) برای خطا role="alert" گذاشته شد تا صفحه‌خوان‌ها آن را اعلام کنند.
--->
+<!-- [تغییر ch5] فرم داخل Panel رفت؛ عنوان پنل ثابت «سند تازه» است.
+     بقیه‌ی منطق (loading، خطا، غیرفعال‌شدن دکمه) دست‌نخورده مانده است. -->
+<app-panel>
+  <h2 panel-title>سند تازه</h2>
 
+  @if (loading()) {
+    <p>در حال ذخیره‌ی سند…</p>
+  }
+
+  @if (errorMessage(); as message) {
+    <p role="alert">{{ message }}</p>
+  }
+
+  <form #formAdd=ngForm (ngSubmit)="addDoc()">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" [(ngModel)]="title" required placeholder=" title..">
+
+    <label for="text">Text</label>
+    <input type="text" id="text" [(ngModel)]="text" name="text" required placeholder="text..">
+
+    <label for="category">Category</label>
+    <select [(ngModel)]="category" required id="category" name="category">
+      <option value="educational">educational</option>
+      <option value="technical">technical</option>
+      <option value="business">business</option>
+      <option value="personal">personal</option>
+    </select>
+
+    <!-- [تغییر ch4] disabled هم invalid بودن فرم و هم loading بودن را چک می‌کند -->
+    <input type="submit" value="Submit" [disabled]="formAdd.invalid || loading()" [class]="formAdd.invalid ?'invalid':''">
+  </form>
+</app-panel>
+
+<!-- =====================================================================
+     [کد قبلی - حفظ‌شده و کامنت‌شده]
 @if (loading()) {
   <p>در حال ذخیره‌ی سند…</p>
 }
@@ -30,29 +56,6 @@
     <option value="personal">personal</option>
   </select>
 
-  <!-- [تغییر] disabled حالا هم invalid بودن فرم و هم loading بودن را چک می‌کند -->
   <input type="submit" value="Submit" [disabled]="formAdd.invalid || loading()" [class]="formAdd.invalid ?'invalid':''">
-</form>
-
-<!-- =====================================================================
-     [کد قبلی - حفظ‌شده و کامنت‌شده]
-     مشکل نسخه‌ی قبل: خطا با @else به فرم وصل بود، پس در حالت خطا کل فرم پنهان می‌شد
-     و دکمه‌ی ثبت فقط invalid را چک می‌کرد (در حال ارسال هم فعال بود).
-<form #formAdd=ngForm   (ngSubmit)="addDoc()">
-  <label for="title">Title</label>
-  <input type="text" id="title" name="title" [(ngModel)]="title"   required placeholder=" title..">
-
-  <label for="text">Text</label>
-  <input type="text" id="text" [(ngModel)]="text"  required  name="text" placeholder="text..">
-
-  <label for="category">Category</label>
-  <select  [(ngModel)]="category"   required  id="category" name="category">
-    <option value="educational" >educational</option>
-    <option value="technical">technical</option>
-    <option value="business">business</option>
-    <option value="personal">personal</option>
-  </select>
-
-  <input type="submit" value="Submit" [disabled]="formAdd.invalid" [class]="formAdd.invalid ?'invalid':''">
 </form>
 ====================================================================== -->

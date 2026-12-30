@@ -1,0 +1,12 @@
+<!-- [توضیح] doc یک input.required است؛ پس همیشه مقدار دارد و @if/@else لازم نیست.
+     قبلاً input اختیاری بود و هر کارت برای خودش «empty list» نشان می‌داد؛
+     حالت «لیست خالی» وظیفه‌ی والد است (@empty در DocumentsList). -->
+<!-- [تغییر] از <article> استفاده شد تا استایل کارت در card.css واقعاً اعمال شود
+     (CSS از قبل article را حاشیه‌دار کرده بود ولی قالب <p> داشت). -->
+<article>
+  <h3>
+    <a [routerLink]="['/documents', doc().id]">{{ doc().title }}</a>
+  </h3>
+  <span>{{ doc().category }}</span>
+  <button (click)="removed.emit(doc().id)">remove</button>
+</article>

@@ -4,9 +4,12 @@ import { DocumentModel } from '../document.model';
 import { DocumentApi } from '../document-api';
 import { ApiError } from '../../../core/interceptors/error.interceptor';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+// [توضیح ch5] Panel قاب عمومی صفحه است (shared) تا ظاهر لیست/جزئیات/فرم یکسان شود.
+import { Panel } from '../../../shared/panel/panel';
 
 @Component({
-  imports: [RouterLink],
+  // [تغییر ch5] Panel اضافه شد تا کل قالب صفحه داخل قاب با عنوان ثابت برود.
+  imports: [RouterLink, Panel],
   selector: 'app-details-doc',
   styleUrl: './details-doc.css',
   templateUrl: './details-doc.html',

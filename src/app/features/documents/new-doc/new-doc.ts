@@ -5,9 +5,12 @@ import { Router } from '@angular/router';
 import { DocumentApi } from '../document-api';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ApiError } from '../../../core/interceptors/error.interceptor';
+// [توضیح ch5] Panel قاب عمومی صفحه است (shared) تا ظاهر لیست/جزئیات/فرم یکسان شود.
+import { Panel } from '../../../shared/panel/panel';
 
 @Component({
-  imports: [FormsModule],
+  // [تغییر ch5] Panel اضافه شد تا فرم داخل قاب با عنوان ثابت برود.
+  imports: [FormsModule, Panel],
   selector: 'app-new-doc',
   styleUrl: './new-doc.css',
   templateUrl: './new-doc.html',
@@ -56,7 +59,7 @@ export class NewDoc {
           // صدا زدن دوباره‌ی add بدون subscribe هیچ درخواستی نمی‌فرستد (Observable تنبل است)
           // و اگر کسی بعداً subscribe به آن اضافه کند، سند دو بار ثبت می‌شود.
           // this.documentService.add(body);
-          this.router.navigateByUrl('');
+          this.router.navigateByUrl('/documents');
         },
         error: (err: ApiError) => {
           this.loading.set(false);

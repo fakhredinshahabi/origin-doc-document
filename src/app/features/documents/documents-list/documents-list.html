@@ -1,50 +1,40 @@
-<!-- [توضیح تغییرات نسبت به نسخه‌ی قبل]
-     ۱) حالت‌ها حالا یک زنجیره‌ی انحصاری‌اند: loading → خطا → جدول.
-        قبلاً loading یک @if جدا بود، پس در زمان لود هم پیام «در حال بارگذاری» دیده می‌شد
-        و هم @else مربوط به خطا (یعنی جدول یا «empty list») هم‌زمان رندر می‌شد.
-     ۲) در حالت خطا، دکمه‌ی «تلاش دوباره» اضافه شد که متد load() را صدا می‌زند.
-     ۳) خطا با role="alert" نمایش داده می‌شود تا صفحه‌خوان‌ها آن را اعلام کنند.
--->
+<!-- [تغییر ch5] کل صفحه داخل <app-panel> پیچیده شد تا قاب/عنوان یکسان با بقیه‌ی صفحه‌ها داشته باشد.
+     <h2 panel-title> فقط عنوان پنل است (با select="[panel-title]" در Panel جدا می‌شود).
+     بقیه‌ی محتوا داخل ng-content پنل می‌رود. -->
 
+<app-panel>
+  <h2 panel-title>لیست اسناد</h2>
+
+  <!-- [توضیح] حالت‌ها مثل قبل انحصاری‌اند: loading → خطا → داده -->
+  @if (loading()) {
+    <span>در حال بارگذاری اسناد…</span>
+  } @else if (errorMessage(); as message) {
+    <p role="alert">{{ message }}</p>
+    <button type="button" (click)="load()">تلاش دوباره</button>
+  } @else {
+    <!-- [تغییر ch5] به جای <p>های قبلی، برای هر سند یک کارت رندر می‌شود.
+         [doc]="doc" → input کارت؛ (removed)="removeDoc($event)" → output کارت به متد والد. -->
+    @for (doc of documentsList(); track doc.id) {
+      <app-card [doc]="doc" (removed)="removeDoc($event)"></app-card>
+    } @empty {
+      <!-- [توضیح] حالت خالی حالا اینجاست (والد) نه داخل کارت؛ چون «لیست خالی است» یعنی هیچ کارتی وجود ندارد. -->
+      <p>سندی نیست.</p>
+    }
+  }
+</app-panel>
+
+<!-- =====================================================================
+     [کد قبلی - حفظ‌شده و کامنت‌شده]
+     نسخه‌ی ch4: بدون پنل و بدون کارت؛ برای هر سند مستقیم <p> نوشته می‌شد
+     و @empty داشت. با جدا کردن کارت، @empty به اشتباه حذف شد که در نسخه‌ی بالا برگشت.
 @if (loading()) {
   <span>در حال بارگذاری اسناد…</span>
 } @else if (errorMessage(); as message) {
   <p role="alert">{{ message }}</p>
   <button type="button" (click)="load()">تلاش دوباره</button>
 } @else {
-  @for (doc of documentsList(); track doc.id) {
-    <p>
-      <!-- [تغییر] لینک مطلق شد تا به آدرس فعلی وصله نشود (قبلاً آدرس دوبار تکرار می‌شد) -->
-      <a [routerLink]="['/documents_list', doc.id]">{{ doc.title }}</a>
-      {{ doc.category }}
-      <button (click)="removeDoc(doc.id)">remove</button>
-    </p>
-  } @empty {
-    <span>empty list!!!!</span>
+  @for (doc of documentsList();track doc.id){
+    <app-card [documentsListInChild]="doc" (removeDoc)="removeDoc($event)" ></app-card>
   }
-}
-
-<!-- =====================================================================
-     [کد قبلی - حفظ‌شده و کامنت‌شده]
-     مشکل نسخه‌ی قبل: loading و (خطا/جدول) با دو @if جدا نوشته شده بودند؛
-     @else فقط به @if خطا چسبیده بود. نتیجه: هنگام بارگذاری، جدول (یا empty list) هم دیده می‌شد
-     و هیچ دکمه‌ای برای تلاش دوباره در حالت خطا نبود.
-@if (loading()){
-  <span> is loading ....</span>
-}
-@if (errorMessage()) {
-  {{errorMessage()}}
-} @else {
-  @for (doc of documentsList() ; track doc.id) {
-    <p>
-      <a [routerLink]="['/documents_list', doc.id]" >{{doc.title}}</a>
-      {{doc.category}}
-      <button (click)="removeDoc(doc.id)">remove</button>
-    </p>
-
-  } @empty {
-    <span>empty list!!!!</span>
-  }
-
 }
 ====================================================================== -->

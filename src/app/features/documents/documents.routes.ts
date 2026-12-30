@@ -7,7 +7,7 @@ import { DetailsDoc } from './details-doc/details-doc';
 // کامپوننت لیست از نو ساخته شود و لیست تازه بیاید.
 // ترتیب مهم است: new_doc باید قبل از :id باشد.
 export const DOCUMENT_ROUTES: Routes = [
-  { path: 'documents_list', component: DocumentsList },
-  { path: 'documents_list/new_doc', component: NewDoc },
-  { path: 'documents_list/:id', component: DetailsDoc },
+  { path: '', component: DocumentsList,pathMatch: 'full' },
+  { path: 'new', component: NewDoc },
+  { path: ':id', component: DetailsDoc },
 ];

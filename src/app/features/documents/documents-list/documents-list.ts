@@ -1,13 +1,16 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { DocumentModel } from '../document.model';
-import { RouterLink } from '@angular/router';
 import { DocumentApi } from '../document-api';
 import { ApiError } from '../../../core/interceptors/error.interceptor';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Card } from '../card/card';
+// [توضیح] Panel یک قاب عمومی از پوشه‌ی shared است؛ قالب صفحه را با ظاهر یکسان می‌پیچد.
+import { Panel } from '../../../shared/panel/panel';
 
 @Component({
   // [تغییر] RouterOutlet و HttpClient (بی‌استفاده) حذف شدند چون لیست دیگر والد مسیرها نیست
-  imports: [RouterLink],
+  // [تغییر ch5] Card برای نمایش هر سند و Panel برای قاب صفحه اضافه شدند.
+  imports: [Card, Panel],
   selector: 'app-documents-list',
   styleUrl: './documents-list.css',
   templateUrl: './documents-list.html',
