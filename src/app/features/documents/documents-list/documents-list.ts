@@ -1,7 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { DocumentModel } from '../document.model';
 import { RouterLink } from '@angular/router';
 import { DocumentApi } from '../document-api';
+import { ApiError } from '../../../core/interceptors/error.interceptor';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   // [تغییر] RouterOutlet و HttpClient (بی‌استفاده) حذف شدند چون لیست دیگر والد مسیرها نیست
@@ -12,16 +14,65 @@ import { DocumentApi } from '../document-api';
 })
 export class DocumentsList {
   private documentService = inject(DocumentApi);
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly documentsList = signal<DocumentModel[]>([]);
 
+  // [توضیح] loading = آیا درخواست گرفتن لیست در جریان است؟
+  // در قالب تا وقتی true باشد فقط پیام «در حال بارگذاری» دیده می‌شود.
+  // [تغییر] از private به protected تغییر کرد چون قالب کامپوننت باید آن را بخواند
+  // (قالب Angular فقط به اعضای public/protected دسترسی دارد).
+  protected loading = signal<boolean>(false);
+
+  // [توضیح] errorMessage = پیام خطای قابل‌فهم کاربر (از errorInterceptor).
+  // اگر مقدار داشته باشد، قالب به جای جدول، پیام خطا + دکمه‌ی «تلاش دوباره» نشان می‌دهد.
+  // [تغییر] از private به protected تغییر کرد تا قالب بتواند آن را بخواند.
+  protected errorMessage = signal<string | null>(null);
+
   ngOnInit() {
-    this.documentService.getList().subscribe((list) => this.documentsList.set(list));
+    // [توضیح] بار اول که صفحه ساخته می‌شود، لیست را از سرور بگیر.
+    this.load();
+  }
+
+  // [توضیح] load هم در ngOnInit و هم با دکمه‌ی «تلاش دوباره» صدا زده می‌شود.
+  // هر بار: اول loading روشن و خطای قبلی پاک می‌شود، بعد درخواست زده می‌شود.
+  load() {
+    this.loading.set(true);
+    this.errorMessage.set(null);
+
+    this.documentService
+      .getList()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (list) => {
+          this.loading.set(false);
+          this.documentsList.set(list);
+        },
+        error: (err: ApiError) => {
+          this.loading.set(false);
+          this.errorMessage.set(err.message);
+        },
+      });
   }
 
   protected removeDoc(id: number) {
-    this.documentService.remove(id).subscribe(() => {
-      console.log('remove');
-      this.documentsList.update((list) => list.filter((d) => d.id !== id));
-    });
+    // [توضیح جدید] حذف هم مثل بقیه‌ی درخواست‌ها:
+    // - با takeUntilDestroyed تا اگر کاربر از صفحه رفت، جواب بی‌خود پردازش نشود
+    // - با error تا اگر حذف شکست خورد، کاربر پیام ببیند (قبلاً خطا بی‌صدا گم می‌شد)
+    this.documentService
+      .remove(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          // [کد قبلی - کامنت شد] لاگ توسعه‌ای لازم نیست
+          // console.log('remove');
+          // [توضیح] بعد از موفقیت، همان سند از لیست محلی حذف می‌شود (بدون درخواست دوباره)
+          this.documentsList.update((list) => list.filter((d) => d.id !== id));
+        },
+        error: (err: ApiError) => {
+          // [توضیح] اگر حذف خطا داد، پیام خطا را نشان بده؛ قالب حالت خطا + تلاش دوباره را نشان می‌دهد
+          this.errorMessage.set(err.message);
+        },
+      });
   }
 }

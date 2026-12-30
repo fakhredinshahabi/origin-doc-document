@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BASE_API_URL } from '../../core/tokens';
+import { BASE_API_URL } from '../../core/base-api-url.token';
 import { Observable, Subscription } from 'rxjs';
 import { CratedDocumentModel, DocumentModel } from './document.model';
 

@@ -1,8 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DocumentModel } from '../document.model';
 import { DocumentApi } from '../document-api';
+import { ApiError } from '../../../core/interceptors/error.interceptor';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [RouterLink],
@@ -13,6 +14,10 @@ import { DocumentApi } from '../document-api';
 export class DetailsDoc {
   private documentService=inject(DocumentApi)
   private activeRout = inject(ActivatedRoute);
+  private destroyRef=inject(DestroyRef)
+  loading=signal<boolean>(false);
+  errorMessage=signal<string|null>(null)
+  private idStr= this.activeRout.snapshot.paramMap.get('id');
   doc = signal<DocumentModel>({
     id: 0,
     title: '',
@@ -21,8 +26,15 @@ export class DetailsDoc {
   });
   ngOnInit() {
     // const id=this.activeRout.paramMap.subscribe((params)=> params.get('id'))
-    const idStr= this.activeRout.snapshot.paramMap.get('id');
-    const id= idStr ? +idStr :0;
-    this.documentService.getById(id).subscribe((doc)=>this.doc.set(doc))
+    this.load()
+  }
+  load(){
+    this.loading.set(true)
+    this.errorMessage.set(null)
+    const id= this.idStr ? +this.idStr :0;
+    this.documentService.getById(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+    next:(doc) => {this.doc.set(doc);this.loading.set(false)},
+      error:((err:ApiError)=>{this.loading.set(false);this.errorMessage.set(err.message)})
+  })
   }
 }

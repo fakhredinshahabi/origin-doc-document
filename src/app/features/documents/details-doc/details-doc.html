@@ -1,7 +1,11 @@
-@if (doc(); as d) {
-  <h2>{{ d.title }}</h2>
-  <p>{{ d.text }}</p>
+@if (loading()){
+  <span>در حال بارگزاری</span>
+} @else if (errorMessage()){
+  {{errorMessage()}}
+  <button (click)="load()">try again</button>
 } @else {
-  <p>در حال بارگذاری…</p>
+  <h2>{{ doc().title }}</h2>
+  <p>{{ doc().text }}</p>
 }
+
 <a routerLink="">بازگشت به لیست</a>

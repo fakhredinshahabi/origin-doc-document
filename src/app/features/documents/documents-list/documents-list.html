@@ -1,15 +1,50 @@
-<!-- [تغییر] router-outlet حذف شد چون لیست دیگر والدِ مسیرها نیست -->
+<!-- [توضیح تغییرات نسبت به نسخه‌ی قبل]
+     ۱) حالت‌ها حالا یک زنجیره‌ی انحصاری‌اند: loading → خطا → جدول.
+        قبلاً loading یک @if جدا بود، پس در زمان لود هم پیام «در حال بارگذاری» دیده می‌شد
+        و هم @else مربوط به خطا (یعنی جدول یا «empty list») هم‌زمان رندر می‌شد.
+     ۲) در حالت خطا، دکمه‌ی «تلاش دوباره» اضافه شد که متد load() را صدا می‌زند.
+     ۳) خطا با role="alert" نمایش داده می‌شود تا صفحه‌خوان‌ها آن را اعلام کنند.
+-->
 
-@for (doc of documentsList() ; track doc.id) {
-<p>
-  <!-- [تغییر] لینک مطلق شد تا به آدرس فعلی وصله نشود (قبلاً آدرس دوبار تکرار می‌شد) -->
-  <a [routerLink]="['/documents_list', doc.id]" >{{doc.title}}</a>
-  {{doc.category}}
-  <button (click)="removeDoc(doc.id)">remove</button>
-</p>
-
-} @empty {
-  <span>empty list!!!!</span>
+@if (loading()) {
+  <span>در حال بارگذاری اسناد…</span>
+} @else if (errorMessage(); as message) {
+  <p role="alert">{{ message }}</p>
+  <button type="button" (click)="load()">تلاش دوباره</button>
+} @else {
+  @for (doc of documentsList(); track doc.id) {
+    <p>
+      <!-- [تغییر] لینک مطلق شد تا به آدرس فعلی وصله نشود (قبلاً آدرس دوبار تکرار می‌شد) -->
+      <a [routerLink]="['/documents_list', doc.id]">{{ doc.title }}</a>
+      {{ doc.category }}
+      <button (click)="removeDoc(doc.id)">remove</button>
+    </p>
+  } @empty {
+    <span>empty list!!!!</span>
+  }
 }
 
+<!-- =====================================================================
+     [کد قبلی - حفظ‌شده و کامنت‌شده]
+     مشکل نسخه‌ی قبل: loading و (خطا/جدول) با دو @if جدا نوشته شده بودند؛
+     @else فقط به @if خطا چسبیده بود. نتیجه: هنگام بارگذاری، جدول (یا empty list) هم دیده می‌شد
+     و هیچ دکمه‌ای برای تلاش دوباره در حالت خطا نبود.
+@if (loading()){
+  <span> is loading ....</span>
+}
+@if (errorMessage()) {
+  {{errorMessage()}}
+} @else {
+  @for (doc of documentsList() ; track doc.id) {
+    <p>
+      <a [routerLink]="['/documents_list', doc.id]" >{{doc.title}}</a>
+      {{doc.category}}
+      <button (click)="removeDoc(doc.id)">remove</button>
+    </p>
 
+  } @empty {
+    <span>empty list!!!!</span>
+  }
+
+}
+====================================================================== -->
